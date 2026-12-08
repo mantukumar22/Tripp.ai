@@ -1,0 +1,6 @@
+{
+  "name": "TripSplit",
+  "description": "Mobile-first collaborative group trip planner with exact integer expense splitting, itinerary legs, and minimum-transfer settlement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

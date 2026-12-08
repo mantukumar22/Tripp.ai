@@ -7,7 +7,7 @@ import {
   signInWithPopup,
   signOut,
 } from 'firebase/auth';
-import { auth, googleProvider } from '@/lib/firebase';
+import { auth, googleProvider, isFirebaseConfigured } from '@/lib/firebase';
 
 interface FirebaseAuthContextValue {
   user: User | null;
@@ -27,10 +27,18 @@ const FirebaseAuthContext = createContext<FirebaseAuthContextValue>({
 
 export function FirebaseProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [authReady, setAuthReady] = useState(false);
-  const [authError, setAuthError] = useState<string | null>(null);
+  const [authReady, setAuthReady] = useState(() => !isFirebaseConfigured);
+  const [authError, setAuthError] = useState<string | null>(() =>
+    !isFirebaseConfigured
+      ? 'Firebase configuration is missing. Set NEXT_PUBLIC_FIREBASE_* environment variables.'
+      : null
+  );
 
   useEffect(() => {
+    if (!isFirebaseConfigured || !auth) {
+      return;
+    }
+
     const unsubscribe = onAuthStateChanged(
       auth,
       (nextUser) => {
@@ -46,6 +54,13 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signInWithGoogle = async () => {
+    if (!isFirebaseConfigured || !auth) {
+      const msg =
+        'Firebase configuration is missing. Set NEXT_PUBLIC_FIREBASE_* environment variables.';
+      setAuthError(msg);
+      throw new Error(msg);
+    }
+
     setAuthError(null);
     try {
       await signInWithPopup(auth, googleProvider);
@@ -58,6 +73,7 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logOut = async () => {
+    if (!auth) return;
     setAuthError(null);
     await signOut(auth);
   };

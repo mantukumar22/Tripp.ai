@@ -1,34 +1,51 @@
 'use client';
 
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider } from 'firebase/auth';
-import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
-import appletConfig from '../firebase-applet-config.json';
+import { getAuth, GoogleAuthProvider, type Auth } from 'firebase/auth';
+import {
+  getFirestore,
+  doc,
+  getDocFromServer,
+  type Firestore,
+} from 'firebase/firestore';
 
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || appletConfig.apiKey,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || appletConfig.authDomain,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || appletConfig.projectId,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || appletConfig.storageBucket,
-  messagingSenderId:
-    process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || appletConfig.messagingSenderId,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || appletConfig.appId,
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || '',
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || '',
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || '',
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || '',
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || '',
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || '',
 };
 
 const databaseId =
-  process.env.NEXT_PUBLIC_FIREBASE_FIRESTORE_DATABASE_ID ||
-  appletConfig.firestoreDatabaseId;
+  process.env.NEXT_PUBLIC_FIREBASE_FIRESTORE_DATABASE_ID || undefined;
 
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+export const isFirebaseConfigured = Boolean(
+  firebaseConfig.apiKey && firebaseConfig.projectId
+);
 
-export const db = getFirestore(app, databaseId);
-export const auth = getAuth(app);
+const app = isFirebaseConfigured
+  ? getApps().length
+    ? getApp()
+    : initializeApp(firebaseConfig)
+  : null;
+
+export const db = (
+  app
+    ? databaseId
+      ? getFirestore(app, databaseId)
+      : getFirestore(app)
+    : null
+) as Firestore;
+
+export const auth = (app ? getAuth(app) : null) as Auth;
 export const googleProvider = new GoogleAuthProvider();
 
 let connectionTested = false;
 
 export async function testConnection(): Promise<void> {
-  if (connectionTested || typeof window === 'undefined') return;
+  if (connectionTested || typeof window === 'undefined' || !db) return;
   connectionTested = true;
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
@@ -39,6 +56,6 @@ export async function testConnection(): Promise<void> {
   }
 }
 
-if (typeof window !== 'undefined') {
+if (typeof window !== 'undefined' && isFirebaseConfigured) {
   void testConnection();
 }

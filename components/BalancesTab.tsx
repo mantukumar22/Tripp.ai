@@ -48,20 +48,23 @@ export function BalancesTab({
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div className="lg:col-span-7 space-y-6">
         {/* Live Net Balances */}
-        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <section className="bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-2xl p-5 space-y-4 shadow-xs">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
-                Live Net Balances
+              <h2 className="font-display text-lg font-bold text-[#18291F] dark:text-[#F4F1EA]">
+                Live Net{' '}
+                <span className="font-serif-italic font-normal text-[#2E6245] dark:text-[#66B987]">
+                  Balances
+                </span>
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#5B6B60] dark:text-[#9BB0A2]">
                 Net balance = total paid − total share
               </p>
             </div>
-            <Scale className="w-5 h-5 text-slate-400" />
+            <Scale className="w-5 h-5 text-[#2E6245] dark:text-[#66B987]" />
           </div>
 
-          <div className="divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="divide-y divide-[#EFECE3] dark:divide-[#1E3429]">
             {balances.map((b) => {
               const member = memberMap.get(b.memberId);
               const statusText =
@@ -76,10 +79,10 @@ export function BalancesTab({
                   className="py-3.5 flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <p className="font-medium text-sm sm:text-base text-slate-900 dark:text-slate-100 truncate">
+                    <p className="font-medium text-sm sm:text-base text-[#18291F] dark:text-[#F4F1EA] truncate">
                       {member?.displayName || b.memberId}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-mono-tabular">
+                    <p className="text-xs text-[#5B6B60] dark:text-[#9BB0A2] font-mono-tabular">
                       Paid {formatMinor(b.paidMinor, trip.currency)} · Share{' '}
                       {formatMinor(b.shareMinor, trip.currency)}
                     </p>
@@ -89,15 +92,15 @@ export function BalancesTab({
                     <p
                       className={`font-mono-tabular text-base font-bold ${
                         b.netMinor > 0
-                          ? 'text-emerald-600 dark:text-emerald-400'
+                          ? 'text-[#1F6E43] dark:text-[#52B788]'
                           : b.netMinor < 0
-                          ? 'text-rose-600 dark:text-rose-400'
-                          : 'text-slate-500 dark:text-slate-400'
+                          ? 'text-[#C2412D] dark:text-[#FB7185]'
+                          : 'text-[#5B6B60] dark:text-[#9BB0A2]'
                       }`}
                     >
                       {formatMinor(b.netMinor, trip.currency, { signed: true })}
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-[#5B6B60] dark:text-[#9BB0A2]">
                       {statusText}
                     </p>
                   </div>
@@ -108,12 +111,12 @@ export function BalancesTab({
         </section>
 
         {/* Minimum-Transfer Settlement Plan */}
-        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <section className="bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-2xl p-5 space-y-4 shadow-xs">
           <div>
-            <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-lg font-bold text-[#18291F] dark:text-[#F4F1EA]">
               Suggested Settlement Plan
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-[#5B6B60] dark:text-[#9BB0A2]">
               Minimized transfers ({settlements.length}{' '}
               {settlements.length === 1 ? 'payment' : 'payments'})
             </p>
@@ -121,13 +124,13 @@ export function BalancesTab({
 
           {settlements.length === 0 ? (
             <div className="py-6 text-center space-y-2">
-              <CheckCircle2 className="w-7 h-7 text-emerald-500 mx-auto" />
-              <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+              <CheckCircle2 className="w-7 h-7 text-[#1F6E43] dark:text-[#52B788] mx-auto" />
+              <p className="text-sm font-medium text-[#18291F] dark:text-[#F4F1EA]">
                 All balances are settled
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-[#EFECE3] dark:divide-[#1E3429]">
               {settlements.map((t, idx) => {
                 const fromName =
                   memberMap.get(t.fromMemberId)?.displayName || t.fromMemberId;
@@ -139,15 +142,15 @@ export function BalancesTab({
                     className="py-3.5 flex items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-2 text-sm sm:text-base min-w-0">
-                      <span className="font-semibold text-slate-900 dark:text-slate-100 truncate">
+                      <span className="font-semibold text-[#18291F] dark:text-[#F4F1EA] truncate">
                         {fromName}
                       </span>
-                      <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
-                      <span className="font-semibold text-slate-900 dark:text-slate-100 truncate">
+                      <ArrowRight className="w-4 h-4 text-[#5B6B60] dark:text-[#9BB0A2] shrink-0" />
+                      <span className="font-semibold text-[#18291F] dark:text-[#F4F1EA] truncate">
                         {toName}
                       </span>
                     </div>
-                    <span className="font-mono-tabular font-bold text-base text-indigo-600 dark:text-indigo-400 shrink-0">
+                    <span className="font-mono-tabular font-bold text-base text-[#1D3A2A] dark:text-[#66B987] shrink-0">
                       {formatMinor(t.amountMinor, trip.currency)}
                     </span>
                   </div>

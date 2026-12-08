@@ -1,16 +1,19 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight, Calendar, MapPin, Ticket } from 'lucide-react';
 import { useFirebaseAuth } from '@/components/FirebaseProvider';
 import { TopHeader } from '@/components/TopHeader';
+import { AnimatedSky } from '@/components/AnimatedSky';
 import {
   joinTripWithCode,
   lookupJoinCode,
   type JoinCodePreview,
 } from '@/lib/trip-service';
+import { TRAVEL_IMAGES } from '@/lib/travel-assets';
 
 export default function JoinByLinkPage() {
   const params = useParams<{ code: string }>();
@@ -95,36 +98,53 @@ export default function JoinByLinkPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#F7F5EF] dark:bg-[#0B1410]">
       <TopHeader backHref="/" />
-      <main className="flex-1 flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-5">
+      <main className="relative flex-1 flex items-center justify-center p-4 overflow-hidden">
+        <div className="absolute inset-0">
+          <Image
+            src={TRAVEL_IMAGES.heroMountainOverlook}
+            alt="Mountain overlook scenic vista"
+            fill
+            priority
+            sizes="100vw"
+            referrerPolicy="no-referrer"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-[#F7F5EF]/80 dark:bg-[#0B1410]/84 backdrop-blur-[2px]" />
+          <AnimatedSky variant="daylight" />
+        </div>
+
+        <div className="relative z-10 max-w-md w-full bg-[#FFFFFF]/95 dark:bg-[#122019]/95 backdrop-blur-md border border-[#E4DFD3] dark:border-[#1E3429] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <div className="w-11 h-11 rounded-2xl bg-[#E8F1EB] dark:bg-[#1A3326] text-[#1D3A2A] dark:text-[#66B987] flex items-center justify-center shrink-0">
               <Ticket className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-mono-tabular">
+              <p className="text-xs text-[#5B6B60] dark:text-[#9BB0A2] font-mono-tabular">
                 Join code: {code}
               </p>
-              <h1 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
-                Trip Invitation
+              <h1 className="font-display text-lg font-bold text-[#18291F] dark:text-[#F4F1EA]">
+                Trip{' '}
+                <span className="font-serif-italic font-normal text-[#2E6245] dark:text-[#66B987]">
+                  Invitation
+                </span>
               </h1>
             </div>
           </div>
 
           {!authReady || loading ? (
-            <div className="h-24 rounded-xl bg-slate-100 dark:bg-slate-800 animate-pulse" />
+            <div className="h-24 rounded-2xl bg-[#EAE5D9] dark:bg-[#162920] animate-pulse" />
           ) : !user ? (
             <div className="space-y-4">
-              <p className="text-sm text-slate-600 dark:text-slate-300">
+              <p className="text-sm text-[#47594D] dark:text-[#B5C6BA]">
                 Sign in with Google to view this trip invitation and join the
                 group.
               </p>
               <button
                 type="button"
                 onClick={() => void signInWithGoogle()}
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white"
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 text-sm font-semibold rounded-full bg-[#1D3A2A] hover:bg-[#14291D] dark:bg-[#4D9B6E] dark:hover:bg-[#3E855C] text-white dark:text-[#08120C] transition-colors"
               >
                 Sign in with Google
                 <ArrowRight className="w-4 h-4" />
@@ -132,25 +152,27 @@ export default function JoinByLinkPage() {
             </div>
           ) : error ? (
             <div className="space-y-4">
-              <p className="text-sm text-rose-600 dark:text-rose-400">{error}</p>
+              <p className="text-sm text-[#C2412D] dark:text-[#FB7185]">
+                {error}
+              </p>
               <Link
                 href="/"
-                className="w-full min-h-[44px] inline-flex items-center justify-center text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+                className="w-full min-h-[44px] inline-flex items-center justify-center text-sm font-medium rounded-full border border-[#D4CEC0] dark:border-[#243D30] text-[#18291F] dark:text-[#F4F1EA] hover:bg-[#EFECE3] dark:hover:bg-[#162920] transition-colors"
               >
                 Back to trips
               </Link>
             </div>
           ) : preview ? (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-                <h2 className="font-display font-semibold text-lg text-slate-900 dark:text-slate-100">
+              <div className="p-4 rounded-2xl bg-[#F7F5EF] dark:bg-[#0B1410] border border-[#E4DFD3] dark:border-[#1E3429] space-y-2">
+                <h2 className="font-display font-bold text-lg text-[#18291F] dark:text-[#F4F1EA]">
                   {preview.tripName}
                 </h2>
-                <p className="text-sm text-slate-600 dark:text-slate-300 inline-flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-slate-400" />
+                <p className="text-sm text-[#47594D] dark:text-[#B5C6BA] inline-flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-[#2E6245] dark:text-[#66B987]" />
                   {preview.origin} → {preview.destination}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 font-mono-tabular flex items-center gap-1.5">
+                <p className="text-xs text-[#5B6B60] dark:text-[#9BB0A2] font-mono-tabular flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5" />
                   {preview.startDate} – {preview.endDate} · {preview.currency}
                 </p>
@@ -159,7 +181,7 @@ export default function JoinByLinkPage() {
                 type="button"
                 onClick={() => void handleJoin()}
                 disabled={joining}
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-60"
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 text-sm font-semibold rounded-full bg-[#1D3A2A] hover:bg-[#14291D] dark:bg-[#4D9B6E] dark:hover:bg-[#3E855C] text-white dark:text-[#08120C] disabled:opacity-60 transition-colors"
               >
                 {joining ? 'Joining trip...' : 'Join Trip'}
               </button>

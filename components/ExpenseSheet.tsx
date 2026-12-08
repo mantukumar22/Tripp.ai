@@ -268,24 +268,24 @@ function ExpenseSheetInner({
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 24, opacity: 0 }}
         transition={{ duration: 0.18 }}
-        className="w-full sm:max-w-xl bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 max-h-[92vh] overflow-y-auto space-y-5"
+        className="w-full sm:max-w-xl bg-[#FFFFFF] dark:bg-[#122019] rounded-t-3xl sm:rounded-3xl border border-[#E4DFD3] dark:border-[#1E3429] p-5 sm:p-6 max-h-[92vh] overflow-y-auto space-y-5 shadow-xl"
       >
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
+          <h2 className="font-display text-lg font-bold text-[#18291F] dark:text-[#F4F1EA]">
             {editingExpense ? 'Edit expense' : 'Add expense'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#5B6B60] dark:text-[#9BB0A2] hover:bg-[#EFECE3] dark:hover:bg-[#162920]"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {errorMsg ? (
-          <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-sm text-rose-700 dark:text-rose-300">
+          <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-sm text-[#C2412D] dark:text-[#FB7185]">
             {errorMsg}
           </div>
         ) : null}
@@ -293,11 +293,11 @@ function ExpenseSheetInner({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
             <div className="sm:col-span-5">
-              <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-medium text-[#5B6B60] dark:text-[#9BB0A2] mb-1">
                 Amount ({trip.currency})
               </label>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 font-mono-tabular">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5B6B60] dark:text-[#9BB0A2] font-mono-tabular">
                   {currencyMeta.symbol}
                 </span>
                 <input
@@ -307,13 +307,13 @@ function ExpenseSheetInner({
                   placeholder="0.00"
                   value={amountInput}
                   onChange={(e) => setAmountInput(e.target.value)}
-                  className="w-full min-h-[48px] pl-8 pr-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-lg font-mono-tabular font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full min-h-[48px] pl-8 pr-3.5 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-[#18291F] dark:text-[#F4F1EA] text-lg font-mono-tabular font-semibold focus:outline-none focus:ring-2 focus:ring-[#2E6245] dark:focus:ring-[#66B987]"
                 />
               </div>
             </div>
 
             <div className="sm:col-span-7">
-              <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-medium text-[#5B6B60] dark:text-[#9BB0A2] mb-1">
                 Description
               </label>
               <input
@@ -323,13 +323,13 @@ function ExpenseSheetInner({
                 placeholder="Dinner, train tickets, hotel..."
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full min-h-[48px] px-3.5 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-[#18291F] dark:text-[#F4F1EA] text-sm focus:outline-none focus:ring-2 focus:ring-[#2E6245] dark:focus:ring-[#66B987]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">
+            <label className="block text-xs font-medium text-[#5B6B60] dark:text-[#9BB0A2] mb-1.5">
               Category
             </label>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
@@ -340,8 +340,8 @@ function ExpenseSheetInner({
                   onClick={() => setCategory(c.id)}
                   className={`min-h-[44px] px-2 text-xs font-medium rounded-xl border transition-colors whitespace-nowrap ${
                     category === c.id
-                      ? 'bg-indigo-600 border-indigo-600 text-white'
-                      : 'bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-400'
+                      ? 'bg-[#1D3A2A] border-[#1D3A2A] dark:bg-[#4D9B6E] dark:border-[#4D9B6E] text-white dark:text-[#08120C]'
+                      : 'bg-[#F7F5EF] dark:bg-[#0B1410] border-[#DFD9C9] dark:border-[#243D30] text-[#3E5245] dark:text-[#D8E6DD] hover:border-[#2E6245] dark:hover:border-[#66B987]'
                   }`}
                 >
                   {c.label}
@@ -352,7 +352,7 @@ function ExpenseSheetInner({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
             <div>
-              <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-medium text-[#5B6B60] dark:text-[#9BB0A2] mb-1">
                 {isPreTrip ? 'Booking date (Pre-trip)' : 'Expense date'}
               </label>
               <input
@@ -361,18 +361,18 @@ function ExpenseSheetInner({
                 disabled={isPreTrip}
                 value={isPreTrip ? trip.startDate : date}
                 onChange={(e) => handleDateChange(e.target.value)}
-                className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm font-mono-tabular disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full min-h-[44px] px-3.5 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-[#18291F] dark:text-[#F4F1EA] text-sm font-mono-tabular disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-[#2E6245] dark:focus:ring-[#66B987]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-medium text-[#5B6B60] dark:text-[#9BB0A2] mb-1">
                 Paid by
               </label>
               <select
                 value={payerMemberId}
                 onChange={(e) => setPayerMemberId(e.target.value)}
-                className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full min-h-[44px] px-3.5 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-[#18291F] dark:text-[#F4F1EA] text-sm focus:outline-none focus:ring-2 focus:ring-[#2E6245] dark:focus:ring-[#66B987]"
               >
                 {members.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -384,28 +384,28 @@ function ExpenseSheetInner({
           </div>
 
           <div className="flex flex-wrap items-center gap-4 pt-1">
-            <label className="inline-flex items-center gap-2.5 min-h-[44px] cursor-pointer text-sm text-slate-700 dark:text-slate-200">
+            <label className="inline-flex items-center gap-2.5 min-h-[44px] cursor-pointer text-sm text-[#3E5245] dark:text-[#C5D5CA]">
               <input
                 type="checkbox"
                 checked={isPreTrip}
                 onChange={(e) => handlePreTripToggle(e.target.checked)}
-                className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                className="w-4 h-4 rounded border-[#D4CEC0] accent-[#1D3A2A] dark:accent-[#66B987]"
               />
               <span>
                 Pre-trip booking{' '}
-                <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                <span className="text-xs font-medium text-[#2E6245] dark:text-[#66B987]">
                   (Fixed Cost)
                 </span>
               </span>
             </label>
 
             {!isPreTrip ? (
-              <label className="inline-flex items-center gap-2.5 min-h-[44px] cursor-pointer text-sm text-slate-700 dark:text-slate-200">
+              <label className="inline-flex items-center gap-2.5 min-h-[44px] cursor-pointer text-sm text-[#3E5245] dark:text-[#C5D5CA]">
                 <input
                   type="checkbox"
                   checked={isFixedCost}
                   onChange={(e) => setIsFixedCost(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                  className="w-4 h-4 rounded border-[#D4CEC0] accent-[#1D3A2A] dark:accent-[#66B987]"
                 />
                 <span>Up-front fixed cost</span>
               </label>
@@ -414,17 +414,17 @@ function ExpenseSheetInner({
 
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <label className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <label className="text-xs font-medium text-[#5B6B60] dark:text-[#9BB0A2]">
                 Split between ({participantIds.length})
               </label>
-              <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+              <div className="inline-flex p-1 rounded-xl bg-[#EFECE3] dark:bg-[#0B1410] border border-[#E4DFD3] dark:border-[#1E3429]">
                 <button
                   type="button"
                   onClick={() => setSplitMode('equal')}
                   className={`min-h-[36px] px-3 text-xs font-medium rounded-lg transition-colors ${
                     splitMode === 'equal'
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400'
+                      ? 'bg-[#FFFFFF] dark:bg-[#1E3429] text-[#18291F] dark:text-[#F4F1EA] shadow-xs'
+                      : 'text-[#5B6B60] dark:text-[#9BB0A2]'
                   }`}
                 >
                   Equal
@@ -434,8 +434,8 @@ function ExpenseSheetInner({
                   onClick={() => setSplitMode('exact')}
                   className={`min-h-[36px] px-3 text-xs font-medium rounded-lg transition-colors ${
                     splitMode === 'exact'
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400'
+                      ? 'bg-[#FFFFFF] dark:bg-[#1E3429] text-[#18291F] dark:text-[#F4F1EA] shadow-xs'
+                      : 'text-[#5B6B60] dark:text-[#9BB0A2]'
                   }`}
                 >
                   Exact
@@ -443,7 +443,7 @@ function ExpenseSheetInner({
               </div>
             </div>
 
-            <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+            <div className="divide-y divide-[#EFECE3] dark:divide-[#1E3429] border border-[#E4DFD3] dark:border-[#1E3429] rounded-xl overflow-hidden">
               {members.map((m) => {
                 const eligible = isMemberEligibleOnDate(m, effectiveDate);
                 const selected = participantIds.includes(m.id);
@@ -455,8 +455,8 @@ function ExpenseSheetInner({
                     key={m.id}
                     className={`flex items-center justify-between gap-3 px-3.5 py-2.5 min-h-[52px] ${
                       lockedForMember
-                        ? 'bg-slate-50/80 dark:bg-slate-950/60 opacity-60'
-                        : 'bg-white dark:bg-slate-900'
+                        ? 'bg-[#F7F5EF] dark:bg-[#0B1410] opacity-60'
+                        : 'bg-[#FFFFFF] dark:bg-[#122019]'
                     }`}
                   >
                     <button
@@ -468,27 +468,27 @@ function ExpenseSheetInner({
                       <span
                         className={`w-5 h-5 rounded-md flex items-center justify-center border shrink-0 ${
                           selected
-                            ? 'bg-indigo-600 border-indigo-600 text-white'
-                            : 'border-slate-300 dark:border-slate-600'
+                            ? 'bg-[#1D3A2A] border-[#1D3A2A] dark:bg-[#4D9B6E] dark:border-[#4D9B6E] text-white dark:text-[#08120C]'
+                            : 'border-[#D4CEC0] dark:border-[#2A4738]'
                         }`}
                       >
                         {selected ? (
                           <Check className="w-3.5 h-3.5" />
                         ) : lockedForMember ? (
-                          <Lock className="w-3 h-3 text-slate-400" />
+                          <Lock className="w-3 h-3 text-[#5B6B60] dark:text-[#9BB0A2]" />
                         ) : null}
                       </span>
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                        <p className="text-sm font-medium text-[#18291F] dark:text-[#F4F1EA] truncate">
                           {m.displayName}
                           {manuallyIncluded ? (
-                            <span className="ml-2 text-xs font-medium text-amber-600 dark:text-amber-400">
+                            <span className="ml-2 text-xs font-medium text-amber-700 dark:text-amber-400">
                               · manually included
                             </span>
                           ) : null}
                         </p>
                         {!eligible ? (
-                          <p className="text-xs text-slate-500 dark:text-slate-400 font-mono-tabular">
+                          <p className="text-xs text-[#5B6B60] dark:text-[#9BB0A2] font-mono-tabular">
                             Outside window ({m.joinedAt}
                             {m.leftAt ? ` – ${m.leftAt}` : '+'})
                             {isAdmin ? ' · Admin override' : ''}
@@ -499,7 +499,7 @@ function ExpenseSheetInner({
 
                     {selected ? (
                       splitMode === 'equal' ? (
-                        <span className="text-sm font-mono-tabular text-slate-700 dark:text-slate-300 shrink-0">
+                        <span className="text-sm font-mono-tabular text-[#3E5245] dark:text-[#C5D5CA] shrink-0">
                           {equalSharesPreview[m.id] !== undefined
                             ? formatMinor(
                                 equalSharesPreview[m.id],
@@ -520,7 +520,7 @@ function ExpenseSheetInner({
                                 [m.id]: e.target.value,
                               }))
                             }
-                            className="w-full min-h-[40px] px-2.5 text-right rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono-tabular text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="w-full min-h-[40px] px-2.5 text-right rounded-lg border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-sm font-mono-tabular text-[#18291F] dark:text-[#F4F1EA] focus:outline-none focus:ring-2 focus:ring-[#2E6245] dark:focus:ring-[#66B987]"
                           />
                         </div>
                       )
@@ -534,8 +534,8 @@ function ExpenseSheetInner({
               <div
                 className={`flex items-center justify-between text-xs font-mono-tabular px-1 pt-1 ${
                   exactValidation.valid
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-rose-600 dark:text-rose-400'
+                    ? 'text-[#1F6E43] dark:text-[#52B788]'
+                    : 'text-[#C2412D] dark:text-[#FB7185]'
                 }`}
               >
                 <span>
@@ -558,7 +558,7 @@ function ExpenseSheetInner({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] px-4 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="min-h-[44px] px-4 text-sm font-medium rounded-full text-[#47594D] dark:text-[#B5C6BA] hover:bg-[#EFECE3] dark:hover:bg-[#162920]"
             >
               Cancel
             </button>
@@ -569,7 +569,7 @@ function ExpenseSheetInner({
                 (splitMode === 'exact' &&
                   Boolean(exactValidation && !exactValidation.valid))
               }
-              className="min-h-[44px] px-5 text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-50"
+              className="min-h-[44px] px-5 text-sm font-semibold rounded-full bg-[#1D3A2A] hover:bg-[#14291D] dark:bg-[#4D9B6E] dark:hover:bg-[#3E855C] text-white dark:text-[#08120C] disabled:opacity-50 transition-colors"
             >
               {saving
                 ? 'Saving...'

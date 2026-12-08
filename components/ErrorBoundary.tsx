@@ -37,13 +37,15 @@ export class ErrorBoundary extends React.Component<
       }
 
       return (
-        <div className="min-h-screen flex items-center justify-center p-6 bg-slate-50 dark:bg-[#090D16] text-slate-900 dark:text-slate-100">
-          <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-4">
-            <div className="flex items-center gap-3 text-rose-600 dark:text-rose-400">
+        <div className="min-h-screen flex items-center justify-center p-6 bg-[#F7F5EF] dark:bg-[#0B1410] text-[#18291F] dark:text-[#F4F1EA]">
+          <div className="max-w-md w-full bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-3xl p-6 space-y-4 shadow-sm">
+            <div className="flex items-center gap-3 text-[#C2412D] dark:text-[#FB7185]">
               <AlertTriangle className="w-5 h-5 shrink-0" />
-              <h2 className="text-lg font-semibold">Something went wrong</h2>
+              <h2 className="font-display text-lg font-bold">
+                Something went wrong
+              </h2>
             </div>
-            <p className="text-sm text-slate-600 dark:text-slate-300 break-words">
+            <p className="text-sm text-[#47594D] dark:text-[#B5C6BA] break-words">
               {friendly}
             </p>
             <button
@@ -52,7 +54,7 @@ export class ErrorBoundary extends React.Component<
                 this.setState({ hasError: false, message: '' });
                 if (typeof window !== 'undefined') window.location.reload();
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-medium rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] text-sm font-semibold rounded-full bg-[#1D3A2A] hover:bg-[#14291D] dark:bg-[#4D9B6E] dark:hover:bg-[#3E855C] text-white dark:text-[#08120C] transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
               Reload app

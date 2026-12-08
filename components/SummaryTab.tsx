@@ -34,13 +34,22 @@ interface SummaryTabProps {
   isAdmin: boolean;
 }
 
-const CHART_PALETTE = [
-  '#4F46E5',
-  '#059669',
-  '#D97706',
-  '#E11D48',
-  '#0284C7',
-  '#7C3AED',
+const LIGHT_CHART_PALETTE = [
+  '#1D3A2A',
+  '#3B624B',
+  '#C88A36',
+  '#2A6F7B',
+  '#B45309',
+  '#6B705C',
+];
+
+const DARK_CHART_PALETTE = [
+  '#66B987',
+  '#4D9B6E',
+  '#E0A95B',
+  '#56B4C4',
+  '#E68A4C',
+  '#9DB09E',
 ];
 
 export function SummaryTab({
@@ -104,10 +113,14 @@ export function SummaryTab({
     [summary.balances, memberMap]
   );
 
-  const axisColor = theme === 'dark' ? '#94A3B8' : '#64748B';
-  const gridColor = theme === 'dark' ? '#1E293B' : '#E2E8F0';
-  const tooltipBg = theme === 'dark' ? '#0F172A' : '#FFFFFF';
-  const tooltipBorder = theme === 'dark' ? '#334155' : '#E2E8F0';
+  const isDark = theme === 'dark';
+  const chartPalette = isDark ? DARK_CHART_PALETTE : LIGHT_CHART_PALETTE;
+  const primaryBarColor = isDark ? '#66B987' : '#1D3A2A';
+  const secondaryBarColor = isDark ? '#E0A95B' : '#C88A36';
+  const axisColor = isDark ? '#9BB0A2' : '#5B6B60';
+  const gridColor = isDark ? '#1E3429' : '#E4DFD3';
+  const tooltipBg = isDark ? '#122019' : '#FFFFFF';
+  const tooltipBorder = isDark ? '#243D30' : '#E4DFD3';
 
   const handleConfirmClose = async () => {
     if (!isAdmin || trip.isClosed || closing) return;
@@ -133,17 +146,26 @@ export function SummaryTab({
   return (
     <div className="space-y-6">
       {/* Status Banner + Admin Close Trip Trigger */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             {trip.isClosed ? (
-              <Lock className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+              <Lock className="w-4 h-4 text-[#2E6245] dark:text-[#66B987]" />
             ) : null}
-            <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
-              {trip.isClosed ? 'Trip Closed (Read-Only)' : 'Trip Summary & Settlement'}
+            <h2 className="font-display text-lg font-bold text-[#18291F] dark:text-[#F4F1EA]">
+              {trip.isClosed ? (
+                'Trip Closed (Read-Only)'
+              ) : (
+                <>
+                  Trip Summary &amp;{' '}
+                  <span className="font-serif-italic font-normal text-[#2E6245] dark:text-[#66B987]">
+                    Settlement
+                  </span>
+                </>
+              )}
             </h2>
           </div>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-[#5B6B60] dark:text-[#9BB0A2]">
             {trip.isClosed
               ? 'All route stops, members, and expenses are permanently locked.'
               : isAdmin
@@ -156,7 +178,7 @@ export function SummaryTab({
           <button
             type="button"
             onClick={() => setConfirmOpen(true)}
-            className="min-h-[44px] px-4 inline-flex items-center gap-2 text-sm font-semibold rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
+            className="min-h-[44px] px-5 inline-flex items-center gap-2 text-sm font-semibold rounded-full bg-[#1D3A2A] hover:bg-[#14291D] dark:bg-[#4D9B6E] dark:hover:bg-[#3E855C] text-white dark:text-[#08120C] transition-colors whitespace-nowrap shrink-0"
           >
             <Lock className="w-4 h-4" />
             Close trip
@@ -165,55 +187,55 @@ export function SummaryTab({
       </div>
 
       {errorMsg ? (
-        <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-sm text-rose-700 dark:text-rose-300">
+        <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-sm text-[#C2412D] dark:text-[#FB7185]">
           {errorMsg}
         </div>
       ) : null}
 
       {/* 4-column KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Total cost</p>
-          <p className="font-mono-tabular text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 mt-1">
+        <div className="bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-2xl p-4 sm:p-5 shadow-xs">
+          <p className="text-xs text-[#5B6B60] dark:text-[#9BB0A2]">Total cost</p>
+          <p className="font-mono-tabular text-xl sm:text-2xl font-bold text-[#18291F] dark:text-[#F4F1EA] mt-1">
             {formatMinor(summary.totalCostMinor, trip.currency)}
           </p>
         </div>
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5">
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+        <div className="bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-2xl p-4 sm:p-5 shadow-xs">
+          <p className="text-xs text-[#5B6B60] dark:text-[#9BB0A2]">
             Avg per traveler
           </p>
-          <p className="font-mono-tabular text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 mt-1">
+          <p className="font-mono-tabular text-xl sm:text-2xl font-bold text-[#18291F] dark:text-[#F4F1EA] mt-1">
             {formatMinor(perPersonAvgMinor, trip.currency)}
           </p>
         </div>
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5">
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+        <div className="bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-2xl p-4 sm:p-5 shadow-xs">
+          <p className="text-xs text-[#5B6B60] dark:text-[#9BB0A2]">
             Expenses logged
           </p>
-          <p className="font-mono-tabular text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 mt-1">
+          <p className="font-mono-tabular text-xl sm:text-2xl font-bold text-[#18291F] dark:text-[#F4F1EA] mt-1">
             {expenses.length}
           </p>
         </div>
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5">
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+        <div className="bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-2xl p-4 sm:p-5 shadow-xs">
+          <p className="text-xs text-[#5B6B60] dark:text-[#9BB0A2]">
             Transfers needed
           </p>
-          <p className="font-mono-tabular text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 mt-1">
+          <p className="font-mono-tabular text-xl sm:text-2xl font-bold text-[#18291F] dark:text-[#F4F1EA] mt-1">
             {summary.settlements.length}
           </p>
         </div>
       </div>
 
       {expenses.length === 0 ? (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+        <div className="bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-2xl p-10 text-center text-sm text-[#5B6B60] dark:text-[#9BB0A2]">
           Add expenses to generate category, day-wise, and paid-vs-consumed
           charts.
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Category Breakdown Chart */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
-            <h3 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">
+          <div className="bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-2xl p-5 space-y-4 shadow-xs">
+            <h3 className="font-display font-bold text-base text-[#18291F] dark:text-[#F4F1EA]">
               Spend by Category
             </h3>
             <div className="h-64 w-full">
@@ -242,7 +264,7 @@ export function SummaryTab({
                     {categoryChartData.map((_, i) => (
                       <Cell
                         key={i}
-                        fill={CHART_PALETTE[i % CHART_PALETTE.length]}
+                        fill={chartPalette[i % chartPalette.length]}
                       />
                     ))}
                   </Bar>
@@ -252,8 +274,8 @@ export function SummaryTab({
           </div>
 
           {/* Day-wise Spend Chart */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
-            <h3 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">
+          <div className="bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-2xl p-5 space-y-4 shadow-xs">
+            <h3 className="font-display font-bold text-base text-[#18291F] dark:text-[#F4F1EA]">
               Day-Wise Spend
             </h3>
             <div className="h-64 w-full">
@@ -273,15 +295,15 @@ export function SummaryTab({
                       'Day Spend',
                     ]}
                   />
-                  <Bar dataKey="amountMajor" fill="#4F46E5" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="amountMajor" fill={primaryBarColor} radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
 
           {/* Paid vs Consumed Chart */}
-          <div className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
-            <h3 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">
+          <div className="lg:col-span-2 bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-2xl p-5 space-y-4 shadow-xs">
+            <h3 className="font-display font-bold text-base text-[#18291F] dark:text-[#F4F1EA]">
               Paid vs. Consumed per Traveler
             </h3>
             <div className="h-72 w-full">
@@ -296,7 +318,7 @@ export function SummaryTab({
                       borderColor: tooltipBorder,
                       borderRadius: '12px',
                     }}
-                    formatter={(val, name, item) => {
+                    formatter={(_val, name, item) => {
                       const minor =
                         name === 'Paid'
                           ? item.payload.paidMinor
@@ -305,8 +327,8 @@ export function SummaryTab({
                     }}
                   />
                   <Legend />
-                  <Bar dataKey="Paid" fill="#059669" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="Consumed" fill="#6366F1" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="Paid" fill={primaryBarColor} radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="Consumed" fill={secondaryBarColor} radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -316,21 +338,21 @@ export function SummaryTab({
 
       {/* Per-person Spend & Final Settlement Plan */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
-          <h3 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">
+        <div className="bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-2xl p-5 space-y-3 shadow-xs">
+          <h3 className="font-display font-bold text-base text-[#18291F] dark:text-[#F4F1EA]">
             Per-Person Breakdown
           </h3>
-          <div className="divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="divide-y divide-[#EFECE3] dark:divide-[#1E3429]">
             {summary.balances.map((b) => (
               <div
                 key={b.memberId}
                 className="py-3 flex items-center justify-between text-sm"
               >
                 <div>
-                  <p className="font-medium text-slate-900 dark:text-slate-100">
+                  <p className="font-medium text-[#18291F] dark:text-[#F4F1EA]">
                     {memberMap.get(b.memberId)?.displayName || b.memberId}
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-mono-tabular">
+                  <p className="text-xs text-[#5B6B60] dark:text-[#9BB0A2] font-mono-tabular">
                     Paid {formatMinor(b.paidMinor, trip.currency)} · Consumed{' '}
                     {formatMinor(b.shareMinor, trip.currency)}
                   </p>
@@ -338,10 +360,10 @@ export function SummaryTab({
                 <span
                   className={`font-mono-tabular font-semibold ${
                     b.netMinor > 0
-                      ? 'text-emerald-600 dark:text-emerald-400'
+                      ? 'text-[#1F6E43] dark:text-[#52B788]'
                       : b.netMinor < 0
-                      ? 'text-rose-600 dark:text-rose-400'
-                      : 'text-slate-500 dark:text-slate-400'
+                      ? 'text-[#C2412D] dark:text-[#FB7185]'
+                      : 'text-[#5B6B60] dark:text-[#9BB0A2]'
                   }`}
                 >
                   {formatMinor(b.netMinor, trip.currency, { signed: true })}
@@ -351,35 +373,35 @@ export function SummaryTab({
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
-          <h3 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">
+        <div className="bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-2xl p-5 space-y-3 shadow-xs">
+          <h3 className="font-display font-bold text-base text-[#18291F] dark:text-[#F4F1EA]">
             Final Settlement Plan
           </h3>
           {summary.settlements.length === 0 ? (
             <div className="py-6 text-center space-y-2">
-              <CheckCircle2 className="w-7 h-7 text-emerald-500 mx-auto" />
-              <p className="text-sm text-slate-600 dark:text-slate-300">
+              <CheckCircle2 className="w-7 h-7 text-[#1F6E43] dark:text-[#52B788] mx-auto" />
+              <p className="text-sm text-[#47594D] dark:text-[#B5C6BA]">
                 No transfers needed.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-[#EFECE3] dark:divide-[#1E3429]">
               {summary.settlements.map((t, i) => (
                 <div
                   key={`${t.fromMemberId}-${t.toMemberId}-${i}`}
                   className="py-3 flex items-center justify-between gap-2 text-sm"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-medium text-slate-900 dark:text-slate-100 truncate">
+                    <span className="font-medium text-[#18291F] dark:text-[#F4F1EA] truncate">
                       {memberMap.get(t.fromMemberId)?.displayName ||
                         t.fromMemberId}
                     </span>
-                    <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
-                    <span className="font-medium text-slate-900 dark:text-slate-100 truncate">
+                    <ArrowRight className="w-4 h-4 text-[#5B6B60] dark:text-[#9BB0A2] shrink-0" />
+                    <span className="font-medium text-[#18291F] dark:text-[#F4F1EA] truncate">
                       {memberMap.get(t.toMemberId)?.displayName || t.toMemberId}
                     </span>
                   </div>
-                  <span className="font-mono-tabular font-bold text-indigo-600 dark:text-indigo-400 shrink-0">
+                  <span className="font-mono-tabular font-bold text-[#1D3A2A] dark:text-[#66B987] shrink-0">
                     {formatMinor(t.amountMinor, trip.currency)}
                   </span>
                 </div>
@@ -403,18 +425,18 @@ export function SummaryTab({
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 24, opacity: 0 }}
               transition={{ duration: 0.18 }}
-              className="w-full sm:max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4"
+              className="w-full sm:max-w-md bg-[#FFFFFF] dark:bg-[#122019] rounded-t-3xl sm:rounded-3xl border border-[#E4DFD3] dark:border-[#1E3429] p-6 space-y-4 shadow-xl"
             >
               <div className="flex items-center gap-3 text-amber-600 dark:text-amber-400">
                 <AlertTriangle className="w-5 h-5 shrink-0" />
-                <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
+                <h3 className="font-display text-lg font-bold text-[#18291F] dark:text-[#F4F1EA]">
                   Close {trip.name}?
                 </h3>
               </div>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm text-[#47594D] dark:text-[#B5C6BA] leading-relaxed">
                 Closing a trip makes the route, members, and expenses
                 permanently read-only and deactivates the join code{' '}
-                <span className="font-mono-tabular font-semibold">
+                <span className="font-mono-tabular font-semibold text-[#18291F] dark:text-[#F4F1EA]">
                   {trip.joinCode}
                 </span>
                 .
@@ -423,7 +445,7 @@ export function SummaryTab({
                 <button
                   type="button"
                   onClick={() => setConfirmOpen(false)}
-                  className="min-h-[44px] px-4 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="min-h-[44px] px-4 text-sm font-medium rounded-full text-[#47594D] dark:text-[#B5C6BA] hover:bg-[#EFECE3] dark:hover:bg-[#162920]"
                 >
                   Cancel
                 </button>
@@ -431,7 +453,7 @@ export function SummaryTab({
                   type="button"
                   disabled={closing}
                   onClick={() => void handleConfirmClose()}
-                  className="min-h-[44px] px-5 text-sm font-semibold rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 disabled:opacity-60"
+                  className="min-h-[44px] px-5 text-sm font-semibold rounded-full bg-[#1D3A2A] hover:bg-[#14291D] dark:bg-[#4D9B6E] dark:hover:bg-[#3E855C] text-white dark:text-[#08120C] disabled:opacity-60 transition-colors"
                 >
                   {closing ? 'Closing...' : 'Confirm & lock trip'}
                 </button>

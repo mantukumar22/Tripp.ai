@@ -12,8 +12,143 @@
     font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   }
 
+  .font-serif-italic {
+    font-family: var(--font-serif), Georgia, serif;
+    font-style: italic;
+  }
+
   .font-mono-tabular {
     font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
     font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes cloud-drift-slow {
+  0% {
+    transform: translate3d(-15%, 0, 0);
+  }
+  100% {
+    transform: translate3d(115%, 0, 0);
+  }
+}
+
+@keyframes cloud-drift-med {
+  0% {
+    transform: translate3d(-20%, 0, 0);
+  }
+  100% {
+    transform: translate3d(120%, 0, 0);
+  }
+}
+
+@keyframes bird-glide-1 {
+  0% {
+    transform: translate3d(-12%, 14px, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(52%, -18px, 0);
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(114%, 8px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes bird-glide-2 {
+  0% {
+    transform: translate3d(-16%, -8px, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  55% {
+    transform: translate3d(48%, 12px, 0);
+  }
+  88% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(112%, -14px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes bird-glide-3 {
+  0% {
+    transform: translate3d(-10%, 6px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(55%, -10px, 0);
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(115%, 10px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes bird-flap {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.55);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloud-drift-slow 72s linear infinite;
+  will-change: transform;
+}
+
+.animate-cloud-med {
+  animation: cloud-drift-med 52s linear infinite;
+  will-change: transform;
+}
+
+.animate-bird-glide-1 {
+  animation: bird-glide-1 30s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-bird-glide-2 {
+  animation: bird-glide-2 38s linear infinite;
+  animation-delay: -14s;
+  will-change: transform, opacity;
+}
+
+.animate-bird-glide-3 {
+  animation: bird-glide-3 44s linear infinite;
+  animation-delay: -26s;
+  will-change: transform, opacity;
+}
+
+.animate-bird-flap {
+  transform-origin: center;
+  animation: bird-flap 0.85s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-slow,
+  .animate-cloud-med,
+  .animate-bird-glide-1,
+  .animate-bird-glide-2,
+  .animate-bird-glide-3,
+  .animate-bird-flap {
+    animation: none;
   }
 }

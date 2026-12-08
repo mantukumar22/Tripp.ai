@@ -6,7 +6,6 @@ import {
   Check,
   Copy,
   Edit3,
-  Plus,
   Settings,
   Trash2,
   UserPlus,
@@ -238,19 +237,19 @@ export function MembersAndSettingsPanel({
       ) : null}
 
       {errorMsg && !memberModalOpen && !settingsOpen ? (
-        <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-sm text-rose-700 dark:text-rose-300">
+        <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-sm text-[#C2412D] dark:text-[#FB7185]">
           {errorMsg}
         </div>
       ) : null}
 
       {/* Invite & Settings Card */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+      <div className="bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-2xl p-5 space-y-4 shadow-xs">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h3 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">
+            <h3 className="font-display font-bold text-base text-[#18291F] dark:text-[#F4F1EA]">
               Invite &amp; Trip Info
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-[#5B6B60] dark:text-[#9BB0A2]">
               {trip.isClosed
                 ? 'Trip is closed — invites are disabled'
                 : 'Share join code or invite link with travelers'}
@@ -260,7 +259,7 @@ export function MembersAndSettingsPanel({
             <button
               type="button"
               onClick={openSettings}
-              className="min-h-[44px] px-3 inline-flex items-center gap-1.5 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 text-xs font-medium rounded-full border border-[#DFD9C9] dark:border-[#243D30] text-[#18291F] dark:text-[#F4F1EA] hover:bg-[#EFECE3] dark:hover:bg-[#162920] transition-colors"
             >
               <Settings className="w-3.5 h-3.5" />
               Settings
@@ -268,23 +267,23 @@ export function MembersAndSettingsPanel({
           ) : null}
         </div>
 
-        <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+        <div className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#F7F5EF] dark:bg-[#0B1410] border border-[#E4DFD3] dark:border-[#1E3429]">
           <div className="min-w-0">
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-[#5B6B60] dark:text-[#9BB0A2]">
               Join code
             </p>
-            <p className="font-mono-tabular text-base font-bold tracking-wider text-slate-900 dark:text-slate-100">
+            <p className="font-mono-tabular text-base font-bold tracking-wider text-[#18291F] dark:text-[#F4F1EA]">
               {trip.joinCode}
             </p>
           </div>
           <button
             type="button"
             onClick={() => void handleCopyShare()}
-            className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 text-xs font-medium rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 shrink-0"
+            className="min-h-[44px] px-4 inline-flex items-center gap-1.5 text-xs font-medium rounded-full bg-[#FFFFFF] dark:bg-[#122019] border border-[#DFD9C9] dark:border-[#243D30] text-[#18291F] dark:text-[#F4F1EA] hover:border-[#2E6245] dark:hover:border-[#66B987] shrink-0 transition-colors"
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-600" />
+                <Check className="w-3.5 h-3.5 text-[#1F6E43] dark:text-[#52B788]" />
                 Copied link
               </>
             ) : (
@@ -298,13 +297,13 @@ export function MembersAndSettingsPanel({
       </div>
 
       {/* Members List */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+      <div className="bg-[#FFFFFF] dark:bg-[#122019] border border-[#E4DFD3] dark:border-[#1E3429] rounded-2xl p-5 space-y-4 shadow-xs">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h3 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">
+            <h3 className="font-display font-bold text-base text-[#18291F] dark:text-[#F4F1EA]">
               Travelers ({members.length})
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-[#5B6B60] dark:text-[#9BB0A2]">
               Join &amp; leave dates control default expense splits
             </p>
           </div>
@@ -312,7 +311,7 @@ export function MembersAndSettingsPanel({
             <button
               type="button"
               onClick={openAddMember}
-              className="min-h-[44px] px-3 inline-flex items-center gap-1.5 text-xs font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white"
+              className="min-h-[44px] px-4 inline-flex items-center gap-1.5 text-xs font-semibold rounded-full bg-[#1D3A2A] hover:bg-[#14291D] dark:bg-[#4D9B6E] dark:hover:bg-[#3E855C] text-white dark:text-[#08120C] transition-colors"
             >
               <UserPlus className="w-3.5 h-3.5" />
               Add
@@ -320,7 +319,7 @@ export function MembersAndSettingsPanel({
           ) : null}
         </div>
 
-        <div className="divide-y divide-slate-100 dark:divide-slate-800">
+        <div className="divide-y divide-[#EFECE3] dark:divide-[#1E3429]">
           {members.map((m) => {
             const hasExp = memberHasExpenses(m.id, expenses);
             const isSelf = m.uid === currentUid;
@@ -330,15 +329,15 @@ export function MembersAndSettingsPanel({
                 className="py-3 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                  <p className="text-sm font-medium text-[#18291F] dark:text-[#F4F1EA] truncate">
                     {m.displayName}
                     {isSelf ? (
-                      <span className="ml-1.5 text-xs text-slate-500 dark:text-slate-400">
+                      <span className="ml-1.5 text-xs text-[#5B6B60] dark:text-[#9BB0A2]">
                         (you)
                       </span>
                     ) : null}
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-mono-tabular">
+                  <p className="text-xs text-[#5B6B60] dark:text-[#9BB0A2] font-mono-tabular">
                     <span className="capitalize">{m.role}</span> · Joined{' '}
                     {m.joinedAt}
                     {m.leftAt ? ` · Left ${m.leftAt}` : ''}
@@ -351,7 +350,7 @@ export function MembersAndSettingsPanel({
                       type="button"
                       onClick={() => openEditMember(m)}
                       aria-label={`Edit ${m.displayName}`}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#5B6B60] dark:text-[#9BB0A2] hover:bg-[#EFECE3] dark:hover:bg-[#162920]"
                     >
                       <Edit3 className="w-4 h-4" />
                     </button>
@@ -367,7 +366,7 @@ export function MembersAndSettingsPanel({
                       }
                       onClick={() => void handleDeleteMember(m)}
                       aria-label={`Delete ${m.displayName}`}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 disabled:opacity-30 disabled:cursor-not-allowed"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#5B6B60] dark:text-[#9BB0A2] hover:text-[#C2412D] hover:bg-rose-50 dark:hover:bg-rose-950/40 disabled:opacity-30 disabled:cursor-not-allowed"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -393,31 +392,31 @@ export function MembersAndSettingsPanel({
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 24, opacity: 0 }}
               transition={{ duration: 0.18 }}
-              className="w-full sm:max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4"
+              className="w-full sm:max-w-md bg-[#FFFFFF] dark:bg-[#122019] rounded-t-3xl sm:rounded-3xl border border-[#E4DFD3] dark:border-[#1E3429] p-6 space-y-4 shadow-xl"
             >
               <div className="flex items-center justify-between">
-                <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
+                <h3 className="font-display text-lg font-bold text-[#18291F] dark:text-[#F4F1EA]">
                   {editingMember ? `Edit ${editingMember.displayName}` : 'Add traveler'}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setMemberModalOpen(false)}
                   aria-label="Close"
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#5B6B60] dark:text-[#9BB0A2] hover:bg-[#EFECE3] dark:hover:bg-[#162920]"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {errorMsg ? (
-                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-sm text-rose-700 dark:text-rose-300">
+                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-sm text-[#C2412D] dark:text-[#FB7185]">
                   {errorMsg}
                 </div>
               ) : null}
 
               <form onSubmit={handleSaveMember} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-sm font-medium text-[#3E5245] dark:text-[#C5D5CA] mb-1">
                     Name
                   </label>
                   <input
@@ -426,13 +425,13 @@ export function MembersAndSettingsPanel({
                     maxLength={80}
                     value={mName}
                     onChange={(e) => setMName(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100"
+                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-sm text-[#18291F] dark:text-[#F4F1EA]"
                   />
                 </div>
 
                 {!editingMember ? (
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-sm font-medium text-[#3E5245] dark:text-[#C5D5CA] mb-1">
                       Email (optional)
                     </label>
                     <input
@@ -440,20 +439,20 @@ export function MembersAndSettingsPanel({
                       maxLength={160}
                       value={mEmail}
                       onChange={(e) => setMEmail(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100"
+                      className="w-full min-h-[44px] px-3.5 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-sm text-[#18291F] dark:text-[#F4F1EA]"
                     />
                   </div>
                 ) : null}
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-sm font-medium text-[#3E5245] dark:text-[#C5D5CA] mb-1">
                     Role
                   </label>
                   <select
                     value={mRole}
                     disabled={editingMember?.uid === currentUid}
                     onChange={(e) => setMRole(e.target.value as MemberRole)}
-                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 disabled:opacity-60"
+                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-sm text-[#18291F] dark:text-[#F4F1EA] disabled:opacity-60"
                   >
                     <option value="member">Member</option>
                     <option value="admin">Admin</option>
@@ -462,7 +461,7 @@ export function MembersAndSettingsPanel({
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-sm font-medium text-[#3E5245] dark:text-[#C5D5CA] mb-1">
                       Joined date
                     </label>
                     <input
@@ -470,12 +469,12 @@ export function MembersAndSettingsPanel({
                       required
                       value={mJoinedAt}
                       onChange={(e) => setMJoinedAt(e.target.value)}
-                      className="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono-tabular text-slate-900 dark:text-slate-100"
+                      className="w-full min-h-[44px] px-3 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-sm font-mono-tabular text-[#18291F] dark:text-[#F4F1EA]"
                     />
                   </div>
                   {editingMember ? (
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-sm font-medium text-[#3E5245] dark:text-[#C5D5CA] mb-1">
                         Left date
                       </label>
                       <input
@@ -483,7 +482,7 @@ export function MembersAndSettingsPanel({
                         min={mJoinedAt}
                         value={mLeftAt}
                         onChange={(e) => setMLeftAt(e.target.value)}
-                        className="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono-tabular text-slate-900 dark:text-slate-100"
+                        className="w-full min-h-[44px] px-3 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-sm font-mono-tabular text-[#18291F] dark:text-[#F4F1EA]"
                       />
                     </div>
                   ) : null}
@@ -493,14 +492,14 @@ export function MembersAndSettingsPanel({
                   <button
                     type="button"
                     onClick={() => setMemberModalOpen(false)}
-                    className="min-h-[44px] px-4 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="min-h-[44px] px-4 text-sm font-medium rounded-full text-[#47594D] dark:text-[#B5C6BA] hover:bg-[#EFECE3] dark:hover:bg-[#162920]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={busy}
-                    className="min-h-[44px] px-5 text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-60"
+                    className="min-h-[44px] px-5 text-sm font-semibold rounded-full bg-[#1D3A2A] hover:bg-[#14291D] dark:bg-[#4D9B6E] dark:hover:bg-[#3E855C] text-white dark:text-[#08120C] disabled:opacity-60 transition-colors"
                   >
                     {busy ? 'Saving...' : 'Save member'}
                   </button>
@@ -525,31 +524,31 @@ export function MembersAndSettingsPanel({
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 24, opacity: 0 }}
               transition={{ duration: 0.18 }}
-              className="w-full sm:max-w-lg bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 p-6 max-h-[90vh] overflow-y-auto space-y-4"
+              className="w-full sm:max-w-lg bg-[#FFFFFF] dark:bg-[#122019] rounded-t-3xl sm:rounded-3xl border border-[#E4DFD3] dark:border-[#1E3429] p-6 max-h-[90vh] overflow-y-auto space-y-4 shadow-xl"
             >
               <div className="flex items-center justify-between">
-                <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
+                <h3 className="font-display text-lg font-bold text-[#18291F] dark:text-[#F4F1EA]">
                   Trip settings
                 </h3>
                 <button
                   type="button"
                   onClick={() => setSettingsOpen(false)}
                   aria-label="Close"
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#5B6B60] dark:text-[#9BB0A2] hover:bg-[#EFECE3] dark:hover:bg-[#162920]"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {errorMsg ? (
-                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-sm text-rose-700 dark:text-rose-300">
+                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-sm text-[#C2412D] dark:text-[#FB7185]">
                   {errorMsg}
                 </div>
               ) : null}
 
               <form onSubmit={handleSaveSettings} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-sm font-medium text-[#3E5245] dark:text-[#C5D5CA] mb-1">
                     Trip name
                   </label>
                   <input
@@ -558,13 +557,13 @@ export function MembersAndSettingsPanel({
                     maxLength={120}
                     value={sName}
                     onChange={(e) => setSName(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100"
+                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-sm text-[#18291F] dark:text-[#F4F1EA]"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-sm font-medium text-[#3E5245] dark:text-[#C5D5CA] mb-1">
                       Origin
                     </label>
                     <input
@@ -573,11 +572,11 @@ export function MembersAndSettingsPanel({
                       maxLength={120}
                       value={sOrigin}
                       onChange={(e) => setSOrigin(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100"
+                      className="w-full min-h-[44px] px-3.5 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-sm text-[#18291F] dark:text-[#F4F1EA]"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-sm font-medium text-[#3E5245] dark:text-[#C5D5CA] mb-1">
                       Destination
                     </label>
                     <input
@@ -586,14 +585,14 @@ export function MembersAndSettingsPanel({
                       maxLength={120}
                       value={sDestination}
                       onChange={(e) => setSDestination(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100"
+                      className="w-full min-h-[44px] px-3.5 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-sm text-[#18291F] dark:text-[#F4F1EA]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-sm font-medium text-[#3E5245] dark:text-[#C5D5CA] mb-1">
                       Start date
                     </label>
                     <input
@@ -601,11 +600,11 @@ export function MembersAndSettingsPanel({
                       required
                       value={sStartDate}
                       onChange={(e) => setSStartDate(e.target.value)}
-                      className="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono-tabular text-slate-900 dark:text-slate-100"
+                      className="w-full min-h-[44px] px-3 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-sm font-mono-tabular text-[#18291F] dark:text-[#F4F1EA]"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-sm font-medium text-[#3E5245] dark:text-[#C5D5CA] mb-1">
                       End date
                     </label>
                     <input
@@ -614,20 +613,20 @@ export function MembersAndSettingsPanel({
                       min={sStartDate}
                       value={sEndDate}
                       onChange={(e) => setSEndDate(e.target.value)}
-                      className="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono-tabular text-slate-900 dark:text-slate-100"
+                      className="w-full min-h-[44px] px-3 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-sm font-mono-tabular text-[#18291F] dark:text-[#F4F1EA]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-sm font-medium text-[#3E5245] dark:text-[#C5D5CA] mb-1">
                       Currency
                     </label>
                     <select
                       value={sCurrency}
                       onChange={(e) => setSCurrency(e.target.value as CurrencyCode)}
-                      className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100"
+                      className="w-full min-h-[44px] px-3.5 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-sm text-[#18291F] dark:text-[#F4F1EA]"
                     >
                       {Object.values(CURRENCIES).map((c) => (
                         <option key={c.code} value={c.code}>
@@ -637,13 +636,13 @@ export function MembersAndSettingsPanel({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-sm font-medium text-[#3E5245] dark:text-[#C5D5CA] mb-1">
                       Timezone
                     </label>
                     <select
                       value={sTimezone}
                       onChange={(e) => setSTimezone(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100"
+                      className="w-full min-h-[44px] px-3.5 rounded-xl border border-[#DFD9C9] dark:border-[#243D30] bg-[#F7F5EF] dark:bg-[#0B1410] text-sm text-[#18291F] dark:text-[#F4F1EA]"
                     >
                       <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
                       <option value="UTC">UTC</option>
@@ -660,14 +659,14 @@ export function MembersAndSettingsPanel({
                   <button
                     type="button"
                     onClick={() => setSettingsOpen(false)}
-                    className="min-h-[44px] px-4 text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="min-h-[44px] px-4 text-sm font-medium rounded-full text-[#47594D] dark:text-[#B5C6BA] hover:bg-[#EFECE3] dark:hover:bg-[#162920]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={busy}
-                    className="min-h-[44px] px-5 text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-60"
+                    className="min-h-[44px] px-5 text-sm font-semibold rounded-full bg-[#1D3A2A] hover:bg-[#14291D] dark:bg-[#4D9B6E] dark:hover:bg-[#3E855C] text-white dark:text-[#08120C] disabled:opacity-60 transition-colors"
                   >
                     {busy ? 'Saving...' : 'Save settings'}
                   </button>

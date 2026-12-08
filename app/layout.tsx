@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from 'next/font/google';
+import {
+  Plus_Jakarta_Sans,
+  Playfair_Display,
+  JetBrains_Mono,
+} from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { FirebaseProvider } from '@/components/FirebaseProvider';
@@ -7,14 +11,21 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-body',
+});
+
+const plusJakartaDisplay = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
   variable: '--font-display',
 });
 
-const dmSans = DM_Sans({
+const playfairDisplay = Playfair_Display({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-body',
+  weight: ['500', '600'],
+  style: ['italic'],
+  variable: '--font-serif',
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -50,11 +61,11 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakarta.variable} ${plusJakartaDisplay.variable} ${playfairDisplay.variable} ${jetbrainsMono.variable}`}
     >
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#090D16] dark:text-slate-100 transition-colors duration-150"
+        className="min-h-screen bg-[#F7F5EF] text-[#18291F] dark:bg-[#0B1410] dark:text-[#F4F1EA] transition-colors duration-150"
       >
         <ErrorBoundary>
           <ThemeProvider>

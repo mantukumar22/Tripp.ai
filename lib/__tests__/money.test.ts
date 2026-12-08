@@ -241,7 +241,9 @@ describe('settlement scenarios', () => {
 
   it('cancels circular debts cleanly', () => {
     // A pays 1000 for B; B pays 1000 for C; C pays 1000 for A -> all net 0
-    const expenses = [
+    const expenses: Array<
+      Pick<TripExpense, 'amountMinor' | 'payerMemberId' | 'sharesMinor'>
+    > = [
       { payerMemberId: 'a', amountMinor: 1000, sharesMinor: { b: 1000 } },
       { payerMemberId: 'b', amountMinor: 1000, sharesMinor: { c: 1000 } },
       { payerMemberId: 'c', amountMinor: 1000, sharesMinor: { a: 1000 } },
